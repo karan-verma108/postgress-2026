@@ -37,3 +37,49 @@ CREATE TABLE post_tags(
     PRIMARY KEY (post_id, tag_id)
 );
 
+
+-- 1. Insert users
+INSERT INTO users (name) VALUES
+    ('Aarav'),
+    ('Priya'),
+    ('Rohan'),
+    ('Meera');
+
+-- 2. Insert tags
+INSERT INTO tags (name) VALUES
+    ('postgres'),
+    ('sql'),
+    ('backend'),
+    ('tutorial');
+
+
+-- using INSERT .. SELECT to fill/link data from one table to another bcoz we want the user id from the users table
+INSERT INTO posts (user_id, title, status, views)
+SELECT id, 'postgresql joined explained', 'published', 200 FROM users WHERE name = 'Priya';
+
+INSERT INTO posts (user_id, title, status, views)
+SELECT id, 'learn indexing', 'draft', 300 FROM users WHERE name = 'Priya';
+
+INSERT INTO posts (user_id, title, status, views)
+SELECT id, 'postgres apis with backend', 'published', 1000 FROM users WHERE name = 'Aarav';
+
+INSERT INTO comments (post_id, body)
+SELECT id, 'very clear explain' FROM posts WHERE title = 'learn indexing';
+
+INSERT INTO comments (post_id, body)
+SELECT id, 'pls give more examples' FROM posts WHERE title = 'postgres apis with backend';
+
+-- now creating a many:many relation in the junction table -> post_tags
+INSERT INTO post_tags (post_id, tag_id)
+SELECT p.id, t.id FROM posts AS p, tags AS t WHERE p.title = 'postgresql joined explained' AND t.name = 'postgres';
+
+INSERT INTO post_tags (post_id, tag_id)
+SELECT p.id, t.id FROM posts p, tags t WHERE p.title = 'postgres apis with backend' AND t.name = 'postgres';
+
+INSERT INTO post_tags (post_id, tag_id)
+SELECT p.id, t.id FROM posts p, tags t WHERE p.title = 'learn indexing' AND t.name = 'backend';
+
+INSERT INTO post_tags(post_id, tag_id)
+SELECT p.id, t.id FROM posts p, tags t WHERE p.title = 'postgresql joined explained' AND t.name = 'tutorial';
+
+SELECT 'part 3 reduced database reset and sample data inserted successfully' AS message;
