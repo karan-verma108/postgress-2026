@@ -63,6 +63,9 @@ SELECT id, 'learn indexing', 'draft', 300 FROM users WHERE name = 'Priya';
 INSERT INTO posts (user_id, title, status, views)
 SELECT id, 'postgres apis with backend', 'published', 1000 FROM users WHERE name = 'Aarav';
 
+INSERT INTO posts (user_id, title, status, views)
+SELECT id, 'UUID vs Serial Keys', 'published', 2000 FROM users WHERE name = 'Rohan';
+
 INSERT INTO comments (post_id, body)
 SELECT id, 'very clear explain' FROM posts WHERE title = 'learn indexing';
 
