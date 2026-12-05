@@ -7,8 +7,8 @@
 
 -- Published posts with authors: Show the author_name,
 -- post_title, and views for all published posts, sorted from highest views to lowest.
--- SELECT users.name AS author_name, posts.title AS post_title, posts.status, posts.views 
--- FROM users INNER JOIN posts ON posts.status = 'published' ORDER BY users.name DESC;
+SELECT users.name AS author_name, posts.title AS post_title, posts.status, posts.views views
+FROM users INNER JOIN posts ON posts.user_id = users.id WHERE posts.status = 'published' ORDER BY posts.views DESC;
 
 -- SELECT posts.title, posts.views FROM posts WHERE posts.title ILIKE '%postgres%';
 
