@@ -43,6 +43,7 @@ INSERT INTO users (name) VALUES
     ('Aarav'),
     ('Priya'),
     ('Rohan'),
+    ('Roy'),
     ('Meera');
 
 -- 2. Insert tags
@@ -58,7 +59,7 @@ INSERT INTO posts (user_id, title, status, views)
 SELECT id, 'postgresql joined explained', 'published', 200 FROM users WHERE name = 'Priya';
 
 INSERT INTO posts (user_id, title, status, views)
-SELECT id, 'learn indexing', 'draft', 300 FROM users WHERE name = 'Priya';
+SELECT id, 'learn indexing', 'draft', 300 FROM users WHERE name = 'Meera';
 
 INSERT INTO posts (user_id, title, status, views)
 SELECT id, 'postgres apis with backend', 'published', 1000 FROM users WHERE name = 'Aarav';
